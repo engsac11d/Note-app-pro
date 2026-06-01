@@ -1,6 +1,6 @@
 import yargs from 'yargs';
 import { hideBin } from 'yargs/helpers';
-import { getNotes, addNote, removeNote } from './notes.js';
+import { getNotes, addNote, removeNote, listNotes, readNotes } from './notes.js';
 
 yargs(hideBin(process.argv))
     .command({
@@ -41,14 +41,22 @@ yargs(hideBin(process.argv))
         command: 'list',
         describe: 'List your notes',
         handler() {
-            console.log('Listing out all notes');
+            listNotes()
         }
     })
     .command({
         command: 'read',
         describe: 'Read a note',
-        handler() {
-            console.log('Reading the note');
+        builder: {
+            title: {
+                describe: 'Note title',
+                demandOption: true ,
+                tyep: 'string'
+            }
+        },
+        
+        handler(argv) {
+            readNotes(argv.title)
         }
     })
     .parse(); // Xariiqan ayaa muhiim u ah in amarku fulo oo uu console-ka wax ku soo qoro

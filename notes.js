@@ -9,9 +9,9 @@ const addNote = (title, body) => {
     const notes = loadNotes();
     
     // Waxay shaandhaynaysaa haddii uu jiro note isku ciwaan ah
-    const duplicateNotes = notes.filter((note) => note.title === title);
+    const duplicateNote = notes.find((note) => note.title === title)
 
-    if (duplicateNotes.length === 0) {
+    if (!duplicateNote) {
         notes.push({
             title: title,
             body: body
@@ -54,4 +54,34 @@ const loadNotes = () => {
     }
 };
 
-export { addNote, getNotes, removeNote };
+const listNotes = () => {
+    
+    console.log(chalk.inverse("your Notes"))
+
+    const notes = loadNotes()
+
+    notes.forEach((note) => {
+        console.log(note.title)
+    })
+
+
+
+}
+
+const readNotes = (title) => {
+    const notes = loadNotes()
+
+    const note = notes.find((note) => note.title === title)
+
+    if (note) {
+        console.log(chalk.yellow.inverse(note.title))
+        console.log(chalk.inverse(note.body))
+
+    } else {
+        console.log(chalk.red.inverse('Note not found!'))
+
+    }
+
+}
+
+export { addNote, getNotes, removeNote, listNotes, readNotes};
